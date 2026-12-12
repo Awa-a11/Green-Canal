@@ -1,2 +1,1099 @@
 
+<!DOCTYPE html>
+<html lang="en">
 
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Green Canal</title>
+
+    <!-- Google Material Symbols -->
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <header class="navbar">
+
+        <a href="#" class="logo" onclick="showPage('home'); return false;">
+            Green Canal
+        </a>
+
+        <nav>
+            <a href="#" class="nav-link active" data-page="home"
+                onclick="showPage('home'); return false;">
+                <span class="material-symbols-outlined">home</span>
+                Home
+            </a>
+
+            <a href="#" class="nav-link" data-page="volunteerPage"
+                onclick="showPage('volunteerPage'); return false;">
+                <span class="material-symbols-outlined">menu_open</span>
+                Explore
+            </a>
+
+            <a href="#" class="nav-link" data-page="volunteerPage"
+                onclick="showPage('volunteerPage'); return false;">
+                <span class="material-symbols-outlined">event_available</span>
+                Activities
+            </a>
+
+            <a href="#" class="nav-link" data-page="helpPage"
+                onclick="showPage('helpPage'); return false;">
+                Help
+            </a>
+        </nav>
+
+    </header>
+
+
+    <!-- BREADCRUMBS -->
+    <div class="breadcrumb" id="breadcrumb" aria-label="Breadcrumb">
+        <a href="#" onclick="showPage('home'); return false;">Home</a>
+        <span id="breadcrumbCurrent"></span>
+    </div>
+
+
+    <!-- HOME PAGE -->
+    <main id="home" class="page active">
+
+        <section class="hero">
+
+            <h1>Discover Green Canal</h1>
+
+            <p>
+                Explore local activities, volunteering opportunities
+                and ways to get involved in your community.
+            </p>
+
+            <button class="action-button"
+                onclick="showPage('volunteerPage')">
+                Explore Activities
+            </button>
+
+        </section>
+
+
+        <!-- INTRODUCTION IMAGES -->
+        <section class="home-images">
+
+            <div class="image-placeholder large-image"></div>
+
+            <div class="image-placeholder large-image"></div>
+
+        </section>
+
+
+        <!-- INTERESTS -->
+        <section class="interests">
+
+            <h2>Interests and hobbies</h2>
+
+            <p class="section-intro">
+                Discover different interests, hobbies and activities
+                available in the community.
+            </p>
+
+            <div class="interest-images">
+
+                <div class="image-placeholder"></div>
+
+                <div class="image-placeholder"></div>
+
+            </div>
+
+        </section>
+
+
+        <!-- CATEGORIES -->
+        <section class="categories" id="categories">
+
+            <h2>Explore our activities</h2>
+
+            <p class="section-intro">
+                Find something that interests you and start
+                getting involved.
+            </p>
+
+            <div class="category-grid">
+
+                <article class="category-card">
+
+                    <div class="image-placeholder"></div>
+
+                    <h3>Volunteering</h3>
+
+                    <p>
+                        Discover volunteering opportunities and
+                        ways to help your community.
+                    </p>
+
+                    <button class="action-button"
+                        onclick="showPage('volunteerPage', 'Volunteering')">
+                        More
+                    </button>
+
+                </article>
+
+
+                <article class="category-card">
+
+                    <div class="image-placeholder"></div>
+
+                    <h3>Activities</h3>
+
+                    <p>
+                        Find fun activities and opportunities
+                        to meet new people.
+                    </p>
+
+                    <button class="action-button"
+                        onclick="showPage('volunteerPage', 'Activities')">
+                        More
+                    </button>
+
+                </article>
+
+
+                <article class="category-card">
+
+                    <div class="image-placeholder"></div>
+
+                    <h3>Workshops</h3>
+
+                    <p>
+                        Explore workshops where you can learn
+                        and develop new skills.
+                    </p>
+
+                    <button class="action-button"
+                        onclick="showPage('volunteerPage', 'Workshops')">
+                        More
+                    </button>
+
+                </article>
+
+
+                <article class="category-card">
+
+                    <div class="image-placeholder"></div>
+
+                    <h3>Organisations</h3>
+
+                    <p>
+                        Learn about local organisations and
+                        their community projects.
+                    </p>
+
+                    <button class="action-button"
+                        onclick="showPage('volunteerPage', 'Organisations')">
+                        More
+                    </button>
+
+                </article>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+
+    <!-- VOLUNTEERING / SEARCH PAGE -->
+    <main id="volunteerPage" class="page">
+
+        <section class="listing-page">
+
+            <h1>Explore Opportunities</h1>
+
+            <p>
+                Find activities, events and volunteering opportunities
+                that interest you.
+            </p>
+
+
+            <button class="back-button"
+                onclick="showPage('home')">
+                <span class="material-symbols-outlined">arrow_back</span>
+                Back to Home
+            </button>
+
+
+            <!-- SEARCH -->
+            <div class="search-section">
+
+                <label for="searchInput">
+                    Search for an opportunity
+                </label>
+
+                <p class="search-instruction">
+                    Enter an activity, organisation or location.
+                    You can also use the category filters below.
+                </p>
+
+                <div class="search-container">
+
+                    <input
+                        type="search"
+                        id="searchInput"
+                        placeholder="Example: gardening, food bank, Ottawa..."
+                        oninput="searchEvents()"
+                    >
+
+                    <button class="action-button"
+                        onclick="searchEvents()">
+                        <span class="material-symbols-outlined">search</span>
+                        Search
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- CATEGORY FILTERS -->
+            <section class="filters">
+
+                <h2>Browse by category</h2>
+
+                <div class="filter-buttons">
+
+                    <button class="filter-button active"
+                        onclick="filterCategory('All', this)">
+                        All
+                    </button>
+
+                    <button class="filter-button"
+                        onclick="filterCategory('Volunteering', this)">
+                        Volunteering
+                    </button>
+
+                    <button class="filter-button"
+                        onclick="filterCategory('Activities', this)">
+                        Activities
+                    </button>
+
+                    <button class="filter-button"
+                        onclick="filterCategory('Workshops', this)">
+                        Workshops
+                    </button>
+
+                    <button class="filter-button"
+                        onclick="filterCategory('Organisations', this)">
+                        Organisations
+                    </button>
+
+                </div>
+
+
+                <!-- SAVED PREFERENCE -->
+                <div class="preference-section">
+
+                    <label for="savedCategory">
+                        Remember my preferred category:
+                    </label>
+
+                    <select id="savedCategory" onchange="savePreference()">
+
+                        <option value="">No preference</option>
+                        <option value="Volunteering">Volunteering</option>
+                        <option value="Activities">Activities</option>
+                        <option value="Workshops">Workshops</option>
+                        <option value="Organisations">Organisations</option>
+
+                    </select>
+
+                    <p id="preferenceMessage"></p>
+
+                </div>
+
+            </section>
+
+
+            <!-- SEARCH ERROR MESSAGE -->
+            <div id="searchError" class="message-box" role="status"
+                aria-live="polite" style="display:none;">
+
+                Oops! We couldn't find that activity.
+                Try another word or explore a different category!
+
+            </div>
+
+
+            <!-- EVENT CARDS -->
+            <div class="event-grid" id="eventGrid">
+
+
+                <!-- EVENT 1 -->
+                <article class="event-card"
+                    data-category="Volunteering"
+                    data-search="community garden environment outdoors gardening ottawa">
+
+                    <div class="image-placeholder"></div>
+
+                    <div class="event-card-content">
+
+                        <h3>Community Garden</h3>
+
+                        <p>
+                            Help maintain a local garden and contribute
+                            to a greener community.
+                        </p>
+
+                        <div class="event-meta">
+                            <span>
+                                <span class="material-symbols-outlined">schedule</span>
+                                9 AM - 12 PM
+                            </span>
+                            <span>
+                                <span class="material-symbols-outlined">location_on</span>
+                                Ottawa
+                            </span>
+                        </div>
+
+                        <details class="more-info">
+
+                            <summary>More info</summary>
+
+                            <p>
+                                Volunteers help plant flowers, maintain
+                                garden spaces and care for the environment.
+                            </p>
+
+                        </details>
+
+                        <button class="action-button"
+                            onclick="openEvent(this)">
+                            View Details
+                        </button>
+
+                    </div>
+
+                </article>
+
+
+
+                <!-- EVENT 2 -->
+                <article class="event-card"
+                    data-category="Volunteering"
+                    data-search="food bank helping community food donation ottawa">
+
+                    <div class="image-placeholder"></div>
+
+                    <div class="event-card-content">
+
+                        <h3>Food Bank Support</h3>
+
+                        <p>
+                            Help prepare and distribute food to people
+                            in need in your community.
+                        </p>
+
+                        <div class="event-meta">
+                            <span>
+                                <span class="material-symbols-outlined">schedule</span>
+                                10 AM - 2 PM
+                            </span>
+                            <span>
+                                <span class="material-symbols-outlined">location_on</span>
+                                Ottawa
+                            </span>
+                        </div>
+
+                        <details class="more-info">
+
+                            <summary>More info</summary>
+
+                            <p>
+                                Help organize donations, prepare food
+                                packages and support local families.
+                            </p>
+
+                        </details>
+
+                        <button class="action-button"
+                            onclick="openEvent(this)">
+                            View Details
+                        </button>
+
+                    </div>
+
+                </article>
+
+
+
+                <!-- EVENT 3 -->
+                <article class="event-card"
+                    data-category="Activities"
+                    data-search="park cleanup environment outdoors nature ottawa">
+
+                    <div class="image-placeholder"></div>
+
+                    <div class="event-card-content">
+
+                        <h3>Park Clean-Up</h3>
+
+                        <p>
+                            Take part in keeping local parks clean
+                            and welcoming for everyone.
+                        </p>
+
+                        <div class="event-meta">
+                            <span>
+                                <span class="material-symbols-outlined">schedule</span>
+                                1 PM - 3 PM
+                            </span>
+                            <span>
+                                <span class="material-symbols-outlined">location_on</span>
+                                Ottawa
+                            </span>
+                        </div>
+
+                        <details class="more-info">
+
+                            <summary>More info</summary>
+
+                            <p>
+                                Join other community members to collect
+                                litter and help protect green spaces.
+                            </p>
+
+                        </details>
+
+                        <button class="action-button"
+                            onclick="openEvent(this)">
+                            View Details
+                        </button>
+
+                    </div>
+
+                </article>
+
+
+
+                <!-- EVENT 4 -->
+                <article class="event-card"
+                    data-category="Workshops"
+                    data-search="recycling workshop environment learning sustainability">
+
+                    <div class="image-placeholder"></div>
+
+                    <div class="event-card-content">
+
+                        <h3>Recycling Workshop</h3>
+
+                        <p>
+                            Learn about recycling, waste reduction
+                            and sustainable living.
+                        </p>
+
+                        <div class="event-meta">
+                            <span>
+                                <span class="material-symbols-outlined">schedule</span>
+                                11 AM - 1 PM
+                            </span>
+                            <span>
+                                <span class="material-symbols-outlined">location_on</span>
+                                Ottawa
+                            </span>
+                        </div>
+
+                        <details class="more-info">
+
+                            <summary>More info</summary>
+
+                            <p>
+                                Learn practical ways to reduce waste
+                                and make environmentally friendly choices.
+                            </p>
+
+                        </details>
+
+                        <button class="action-button"
+                            onclick="openEvent(this)">
+                            View Details
+                        </button>
+
+                    </div>
+
+                </article>
+
+
+
+                <!-- EVENT 5 -->
+                <article class="event-card"
+                    data-category="Organisations"
+                    data-search="local environmental organisation community projects">
+
+                    <div class="image-placeholder"></div>
+
+                    <div class="event-card-content">
+
+                        <h3>Local Green Organisation</h3>
+
+                        <p>
+                            Discover organisations working on
+                            environmental community projects.
+                        </p>
+
+                        <div class="event-meta">
+                            <span>
+                                <span class="material-symbols-outlined">location_on</span>
+                                Ottawa
+                            </span>
+                            <span>Community</span>
+                        </div>
+
+                        <details class="more-info">
+
+                            <summary>More info</summary>
+
+                            <p>
+                                Explore local initiatives and learn
+                                how to become involved.
+                            </p>
+
+                        </details>
+
+                        <button class="action-button"
+                            onclick="openEvent(this)">
+                            View Details
+                        </button>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+
+    <!-- EVENT DETAILS PAGE -->
+    <main id="eventDetails" class="page">
+
+        <section class="details-page">
+
+            <button class="back-button"
+                onclick="showPage('volunteerPage')">
+                <span class="material-symbols-outlined">arrow_back</span>
+                Back to Activities
+            </button>
+
+            <div class="details-layout">
+
+                <div class="details-image image-placeholder"></div>
+
+                <div class="details-content">
+
+                    <h1 id="eventTitle">Community Garden</h1>
+
+                    <p id="eventDescription">
+                        Join us for a community gardening activity!
+                        Volunteers will work together to maintain
+                        the garden and create a welcoming outdoor space.
+                    </p>
+
+
+                    <!-- EVENT INFORMATION -->
+                    <div class="event-information">
+
+                        <div class="info-box">
+                            <strong>
+                                <span class="material-symbols-outlined">schedule</span>
+                                TIME
+                            </strong>
+                            <span id="eventTime">9 AM - 12 PM</span>
+                        </div>
+
+                        <div class="info-box">
+                            <strong>
+                                <span class="material-symbols-outlined">event_available</span>
+                                DATE
+                            </strong>
+                            <span id="eventDate">June 20, 2027</span>
+                        </div>
+
+                        <div class="info-box">
+                            <strong>
+                                <span class="material-symbols-outlined">location_on</span>
+                                LOCATION
+                            </strong>
+                            <span id="eventLocation">Ottawa</span>
+                        </div>
+
+                    </div>
+
+
+                    <button class="action-button"
+                        onclick="showMessage('Thank you for your interest! Please contact the event organizer for registration details.')">
+                        Get Involved
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+
+    <!-- HELP PAGE -->
+    <main id="helpPage" class="page">
+
+        <section class="help-page">
+
+            <h1>Need a little help?</h1>
+
+            <p>
+                Here are some answers to help you explore Green Canal
+                and find opportunities in your community.
+            </p>
+
+            <button class="back-button"
+                onclick="showPage('home')">
+                <span class="material-symbols-outlined">arrow_back</span>
+                Back to Home
+            </button>
+
+
+            <h2>Frequently Asked Questions</h2>
+
+
+            <details class="faq-item">
+
+                <summary>How do I find an activity?</summary>
+
+                <p>
+                    Visit the Explore page. You can use the search bar
+                    to look for an activity or browse using the category
+                    filters.
+                </p>
+
+            </details>
+
+
+            <details class="faq-item">
+
+                <summary>How do I filter activities?</summary>
+
+                <p>
+                    Select one of the category buttons to see opportunities
+                    related to volunteering, activities, workshops or
+                    organisations.
+                </p>
+
+            </details>
+
+
+            <details class="faq-item">
+
+                <summary>How can I get involved?</summary>
+
+                <p>
+                    Select an activity to see its details. You can then
+                    use the Get Involved button to find out how to contact
+                    the event organizer.
+                </p>
+
+            </details>
+
+
+            <details class="faq-item">
+
+                <summary>What is Green Canal?</summary>
+
+                <p>
+                    Green Canal is an independent project designed to
+                    help people discover activities and community
+                    opportunities.
+                </p>
+
+            </details>
+
+
+            <h2>About this website</h2>
+
+            <p>
+                Green Canal is an independent initiative. It is not
+                an official government website or an official
+                representative of the organizations listed.
+            </p>
+
+
+            <h2>Contact and support</h2>
+
+            <p>
+                For questions or more information, please contact
+                the Green Canal website team.
+            </p>
+
+            <p class="contact-note">
+                Remember to add your actual contact information here
+                before publishing the website.
+            </p>
+
+        </section>
+
+    </main>
+
+
+
+    <!-- FOOTER -->
+    <footer id="footer">
+
+        <div class="footer-left">
+
+            <h3>Green Canal</h3>
+
+            <p>
+                Discover activities, opportunities and
+                community events.
+            </p>
+
+            <p class="independent-note">
+                An independent community initiative.
+            </p>
+
+        </div>
+
+
+        <div class="footer-links">
+
+            <div>
+                <a href="#" onclick="showPage('home'); return false;">
+                    <span class="material-symbols-outlined">home</span>
+                    Home
+                </a>
+
+                <a href="#" onclick="showPage('volunteerPage'); return false;">
+                    <span class="material-symbols-outlined">menu_open</span>
+                    Explore
+                </a>
+
+                <a href="#" onclick="showPage('helpPage'); return false;">
+                    Help and FAQ
+                </a>
+            </div>
+
+        </div>
+
+    </footer>
+
+
+
+    <!-- JAVASCRIPT -->
+    <script>
+
+        // CHANGE PAGES AND UPDATE BREADCRUMBS
+
+        let currentCategory = "All";
+
+        const pageNames = {
+            home: "Home",
+            volunteerPage: "Explore Opportunities",
+            eventDetails: "Event Details",
+            helpPage: "Help and FAQ"
+        };
+
+
+        function showPage(pageId, category) {
+
+            const selectedPage = document.getElementById(pageId);
+
+            if (!selectedPage || !pageNames[pageId]) {
+
+                showMessage("Oops! Looks like this page went extinct. Let's head back home!");
+
+                return;
+            }
+
+            const pages = document.querySelectorAll(".page");
+
+            pages.forEach(function(page) {
+                page.classList.remove("active");
+            });
+
+            selectedPage.classList.add("active");
+
+
+            // Update breadcrumb
+            const breadcrumb = document.getElementById("breadcrumb");
+            const breadcrumbCurrent = document.getElementById("breadcrumbCurrent");
+
+            if (pageId === "home") {
+
+                breadcrumb.style.display = "none";
+
+            } else {
+
+                breadcrumb.style.display = "block";
+
+                breadcrumbCurrent.textContent = " / " + pageNames[pageId];
+
+            }
+
+
+            // Highlight the selected navigation link
+            const navLinks = document.querySelectorAll(".nav-link");
+
+            navLinks.forEach(function(link) {
+
+                link.classList.remove("active");
+
+                if (link.dataset.page === pageId) {
+                    link.classList.add("active");
+                }
+
+            });
+
+
+            // Apply a selected category when opening the activities page
+            if (pageId === "volunteerPage" && category) {
+
+                currentCategory = category;
+
+                updateFilterButtons();
+
+                searchEvents();
+
+            } else if (pageId === "volunteerPage") {
+
+                currentCategory = "All";
+
+                updateFilterButtons();
+
+                searchEvents();
+
+            }
+
+
+            window.scrollTo(0, 0);
+
+        }
+
+
+
+        // UPDATE CATEGORY BUTTON APPEARANCE
+
+        function updateFilterButtons() {
+
+            const buttons = document.querySelectorAll(".filter-button");
+
+            buttons.forEach(function(button) {
+
+                const category = button.dataset.category;
+
+                button.classList.remove("active");
+
+                if (currentCategory === category ||
+                    (currentCategory === "All" && category === "All")) {
+                    button.classList.add("active");
+                }
+
+            });
+
+        }
+
+
+
+        // FILTER ACTIVITIES BY CATEGORY
+
+        function filterCategory(category, button) {
+
+            currentCategory = category;
+
+            updateFilterButtons();
+
+            searchEvents();
+
+        }
+
+
+
+        // SEARCH ACTIVITIES
+
+        function searchEvents() {
+
+            const searchInput = document.getElementById("searchInput");
+
+            const searchValue = searchInput.value.toLowerCase().trim();
+
+            const eventCards = document.querySelectorAll(".event-card");
+
+            let found = 0;
+
+
+            eventCards.forEach(function(card) {
+
+                const searchTerms = card.dataset.search.toLowerCase();
+
+                const title = card.querySelector("h3").textContent.toLowerCase();
+
+                const category = card.dataset.category;
+
+
+                const matchesSearch =
+                    searchTerms.includes(searchValue) ||
+                    title.includes(searchValue);
+
+                const matchesCategory =
+                    currentCategory === "All" ||
+                    category === currentCategory;
+
+
+                if (matchesSearch && matchesCategory) {
+
+                    card.style.display = "block";
+
+                    found++;
+
+                } else {
+
+                    card.style.display = "none";
+
+                }
+
+            });
+
+
+            const errorMessage = document.getElementById("searchError");
+
+            if (found === 0) {
+
+                errorMessage.style.display = "block";
+
+            } else {
+
+                errorMessage.style.display = "none";
+
+            }
+
+        }
+
+
+
+        // SAVE USER CATEGORY PREFERENCE
+
+        function savePreference() {
+
+            const preference = document.getElementById("savedCategory").value;
+
+            localStorage.setItem("greenCanalPreference", preference);
+
+            const message = document.getElementById("preferenceMessage");
+
+            if (preference === "") {
+
+                message.textContent = "No preferred category selected.";
+
+                return;
+
+            }
+
+            message.textContent = "Your preferred category has been saved!";
+
+        }
+
+
+
+        // LOAD SAVED PREFERENCE
+
+        function loadPreference() {
+
+            const savedPreference = localStorage.getItem("greenCanalPreference");
+
+            const preferenceSelect = document.getElementById("savedCategory");
+
+            if (savedPreference) {
+
+                preferenceSelect.value = savedPreference;
+
+                document.getElementById("preferenceMessage").textContent =
+                    "Your preferred category: " + savedPreference;
+
+            }
+
+        }
+
+
+
+        // OPEN THE SELECTED EVENT
+
+        function openEvent(button) {
+
+            const card = button.closest(".event-card");
+
+            if (!card) {
+
+                showMessage("Oops! We couldn't find this activity. Let's try again.");
+
+                return;
+
+            }
+
+
+            const title = card.querySelector("h3").textContent;
+
+            const description = card.querySelector(".event-card-content > p").textContent;
+
+            const information = card.querySelector(".event-meta").children;
+
+            const time = information[0] ? information[0].textContent.trim() : "Not specified";
+
+            const location = information[1] ? information[1].textContent.trim() : "Not specified";
+
+
+            document.getElementById("eventTitle").textContent = title;
+
+            document.getElementById("eventDescription").textContent = description;
+
+            document.getElementById("eventTime").textContent = time;
+
+            document.getElementById("eventLocation").textContent = location;
+
+            document.getElementById("eventDate").textContent = "To be announced";
+
+
+            showPage("eventDetails");
+
+        }
+
+
+
+        // FRIENDLY ERROR AND CONFIRMATION MESSAGES
+
+        function showMessage(message) {
+
+            alert(message);
+
+        }
+
+
+
+        // LOAD SAVED SETTINGS WHEN THE WEBSITE OPENS
+
+        window.addEventListener("DOMContentLoaded", function() {
+
+            loadPreference();
+
+            showPage("home");
+
+        });
+
+    </script>
+
+</body>
+
+</html>
