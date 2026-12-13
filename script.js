@@ -534,3 +534,5 @@ document.addEventListener("DOMContentLoaded", function() {
     });
 
 });
+
+// AI Model used ChatGpt
