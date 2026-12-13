@@ -1,3 +1,20 @@
+
+
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap');
+
+
+/* OTHER ELEMENTS */
+nav,
+button,
+input,
+select,
+textarea,
+p,
+a,
+label {
+    font-family: 'Open Sans', sans-serif;
+}
+
 /* GENERAL SETTINGS */
 
 * {
@@ -179,24 +196,37 @@ button:disabled {
 }
 
 
+/* GENERAL STYLING */
+body {
+    margin: 0;
+    font-family: 'Open Sans', sans-serif;
+    background-color: #f5f5ef;
+    color: #24372d;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
 /* HEADINGS */
 
-h1,
-h2,
-h3 {
+h1, h2, h3 {
+    font-family: 'Poppins', sans-serif;
+    color: #24372d;
     line-height: 1.3;
 }
 
 h1 {
     font-size: 30px;
+    font-weight: 600;
 }
 
 h2 {
     font-size: 23px;
+    font-weight: 600;
 }
 
 h3 {
     font-size: 18px;
+    font-weight: 500;
 }
 
 
